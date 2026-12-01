@@ -1,0 +1,343 @@
+<!-- Parcial_1/tarea_1.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reporte Actividad 01 | CNO IV - Programación WAP</title>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --bg-base: #0a0d14; 
+            --neon-cyan: #00f0ff; 
+            --neon-purple: #b026ff;
+            --dark-purple: #9d00ff; 
+            --dark-purple-glow: rgba(157, 0, 255, 0.7);
+            --hover-violet: #d8b4fe; 
+            --text-main: #e2e8f0; 
+            --text-muted: #8b949e; 
+            --font-tech: 'Fira Code', monospace; 
+            --font-body: 'Inter', sans-serif; 
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(ellipse at 0% 0%, rgba(176, 38, 255, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 100% 0%, rgba(0, 240, 255, 0.10) 0%, transparent 50%),
+                radial-gradient(ellipse at 100% 100%, rgba(255, 138, 0, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 0% 100%, rgba(0, 102, 255, 0.12) 0%, transparent 50%);
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ================= ENCABEZADO IDÉNTICO ================= */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem 4%; background: rgba(10, 13, 20, 0.7);
+            backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: fixed; width: 100%; top: 0; z-index: 100;
+        }
+        .logo-area h1 { font-family: var(--font-tech); font-size: 1.1rem; color: var(--text-main); }
+        .logo-area span { color: var(--neon-cyan); }
+        
+        .nav-container { display: flex; align-items: center; gap: 2rem; }
+        .nav-inicio { color: var(--text-main); text-decoration: none; font-family: var(--font-tech); transition: color 0.3s; position: relative; }
+        .nav-inicio:hover { color: var(--hover-violet); }
+        
+        .dropdown { position: relative; display: inline-block; }
+        .dropbtn { background: transparent; color: var(--text-main); font-family: var(--font-tech); font-size: 1.5rem; border: none; cursor: pointer; padding: 0.5rem; transition: color 0.3s; }
+        .dropbtn:hover { color: var(--hover-violet); }
+        
+        .dropdown-content {
+            display: none; position: absolute; right: 0;
+            background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px);
+            min-width: 200px; box-shadow: 0px 8px 20px 0px rgba(0,0,0,0.6);
+            border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; z-index: 1; padding: 0.5rem 0;
+        }
+        .dropdown-content a { color: var(--text-muted); padding: 12px 20px; text-decoration: none; display: block; font-family: var(--font-tech); transition: color 0.3s, background 0.3s; position: relative; }
+        .dropdown:hover .dropdown-content { display: block; }
+        .dropdown-content a:hover { color: var(--hover-violet); background: rgba(216, 180, 254, 0.05); }
+        .dropdown-content a::after {
+            content: ''; position: absolute; width: 0; height: 2px; bottom: 8px; left: 20px;
+            background-color: var(--dark-purple); box-shadow: 0 0 10px var(--dark-purple-glow); transition: width 0.3s ease;
+        }
+        .dropdown-content a:hover::after { width: calc(100% - 40px); }
+
+        /* ================= CONTENIDO PRINCIPAL ================= */
+        main {
+            flex: 1; padding: 8rem 2rem 4rem; max-width: 900px;
+            margin: 0 auto; width: 100%;
+        }
+
+        .main-title-container {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-family: var(--font-tech); color: var(--neon-cyan);
+            font-size: 2.5rem; text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+            margin-bottom: 0.5rem;
+        }
+
+        .subtitle-activity {
+            font-family: var(--font-tech); color: var(--neon-purple);
+            font-size: 1.1rem; letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* ===== TARJETAS ESTILO TAREA 5 ===== */
+        .cyber-card {
+            position: relative;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.8) 0%, rgba(5, 9, 20, 0.9) 100%);
+            border: 1px solid rgba(0, 240, 255, 0.15); border-left: 4px solid var(--neon-cyan);
+            padding: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem;
+            backdrop-filter: blur(10px); margin-bottom: 2.5rem;
+            clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);
+        }
+
+        .cyber-card h3 {
+            font-family: var(--font-tech); color: var(--neon-cyan);
+            font-size: 1.5rem; display: flex; align-items: center; gap: 10px;
+        }
+
+        .cyber-card p, .cyber-card li {
+            color: var(--text-muted); font-size: 1.05rem; line-height: 1.8;
+        }
+
+        .cyber-card ul {
+            padding-left: 1.5rem; display: flex; flex-direction: column; gap: 0.8rem;
+        }
+
+        code { font-family: var(--font-tech); background: rgba(0, 240, 255, 0.1); color: var(--neon-cyan); padding: 2px 6px; border-radius: 4px; }
+
+        pre {
+            background: rgba(5, 9, 20, 0.95); border: 1px solid rgba(176, 38, 255, 0.3);
+            padding: 1.5rem; border-radius: 6px; overflow-x: auto;
+            font-family: var(--font-tech); color: var(--text-main); font-size: 0.9rem;
+            margin: 1rem 0; box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+        }
+
+        /* ===== CAJAS DE RECURSOS ===== */
+        .pdf-download-box {
+            background: rgba(0, 240, 255, 0.05);
+            border: 1px dashed var(--neon-cyan);
+            padding: 1.5rem;
+            border-radius: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .pdf-download-box span {
+            font-family: var(--font-tech);
+            color: var(--text-main);
+            font-size: 0.95rem;
+        }
+
+        .cyber-button {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: transparent; color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan); font-family: var(--font-tech);
+            font-weight: 600; padding: 0.8rem 1.5rem; text-decoration: none;
+            text-transform: uppercase; letter-spacing: 1.5px; transition: all 0.3s;
+        }
+        .cyber-button:hover { background: var(--neon-cyan); color: #000; box-shadow: 0 0 20px rgba(0, 240, 255, 0.4); }
+
+        /* ===== BLOQUE DE METADATA ===== */
+        .meta-grid-box {
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(5, 9, 20, 0.95) 100%);
+            border: 1px dashed rgba(255, 138, 0, 0.3);
+            padding: 2.5rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .meta-item label {
+            display: block;
+            font-family: var(--font-tech);
+            font-size: 0.8rem;
+            color: #ffaa00;
+            letter-spacing: 1px;
+            margin-bottom: 0.3rem;
+            text-transform: uppercase;
+        }
+
+        .meta-item span {
+            font-family: var(--font-body);
+            font-size: 1.05rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .back-nav {
+            margin-top: 1rem;
+        }
+        .back-nav a {
+            font-family: var(--font-tech);
+            color: var(--neon-cyan);
+            text-decoration: none;
+            font-size: 1rem;
+            transition: color 0.3s;
+        }
+        .back-nav a:hover { color: var(--hover-violet); text-decoration: underline; }
+
+        /* ================= FOOTER ================= */
+        footer { text-align: center; padding: 2rem; background: rgba(10, 13, 20, 0.6); border-top: 1px solid rgba(255, 255, 255, 0.05); }
+        footer p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0.5rem; font-family: var(--font-body); }
+        footer p strong { color: #fff; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-area">
+            <h1>UPSLP <span>|</span> CNO IV - Programación WAP</h1>
+        </div>
+        <nav class="nav-container">
+            <a href="../index.html" class="nav-inicio">Inicio</a>
+            <div class="dropdown">
+                <button class="dropbtn">&#9776;</button>
+                <div class="dropdown-content">
+                    <a href="index.html">1er Parcial</a>
+                    <a href="../Parcial_2/index.html">2do Parcial</a>
+                    <a href="../Parcial_3/index.html">3er Parcial</a>
+                    <a href="../Final/index.html">Final</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="main-title-container">
+            <h2 class="section-title">Reporte Técnico</h2>
+            <p class="subtitle-activity">Actividad 01: Análisis en grupo de un ciberataque real y su impacto empresarial</p>
+        </div>
+
+        <!-- TARJETA 1: INTRODUCCIÓN -->
+        <div class="cyber-card">
+            <h3>> Introducción</h3>
+            <p>Durante la investigación realizada en torno al incidente de seguridad ocurrido en 2017, se identificó que los atacantes lograron acceso no autorizado al portal de disputas en línea de <strong>Equifax</strong>. Este portal almacenaba documentos sensibles utilizados para resolver reclamaciones de consumidores, lo que permitió a los intrusos obtener información personal de aproximadamente <strong>145.5 millones de personas</strong>.</p>
+            <p>El análisis interno de la compañía reveló factores críticos que facilitaron el ataque: deficiencias en la identificación y detección de amenazas, falta de segmentación en el acceso a las bases de datos y debilidades en la gobernanza de datos. A partir de estos hallazgos, Equifax implementó medidas de mitigación, reforzó sus protocolos de seguridad y emprendió acciones para notificar a los individuos afectados.</p>
+        </div>
+
+        <!-- TARJETA 2: CONTEXTO, VECTOR Y DURACIÓN -->
+        <div class="cyber-card">
+            <h3>> Vector de Entrada, Duración y Contexto General</h3>
+            <p>El incidente ocurrió en 2017 en Estados Unidos de América contra la empresa multinacional <strong>Equifax</strong>, aprovechando fallas estructurales y operativas previas:</p>
+            <ul>
+                <li><strong>Vector de Entrada:</strong> Explotación de la vulnerabilidad crítica <code>CVE-2017-5638</code> en Apache Struts 2 (analizador Jakarta Multipart) mediante solicitudes HTTP malintencionadas al servicio ACIS, manteniendo presencia sigilosa durante días.</li>
+                <li><strong>Duración del Incidente:</strong> 76 días de exfiltración no detectada (acceso inicial el 13 de mayo de 2017; detección tras actualizar un certificado SSL expirado el 29–30 de julio; contratación de Mandiant el 2 de agosto; anuncio público el 7 de septiembre de 2017, con 40 días entre detección y notificación pública, ~5 meses desde la alerta de US-CERT del 8 de marzo de 2017).</li>
+                <li><strong>Alcance Reportado:</strong> Exposición de datos de identificación personal de aproximadamente 145.5 millones de personas (143 millones de clientes en EE. UU., incluyendo nombres, números de seguro social, fechas de nacimiento, direcciones, licencias de conducir y cerca de 209,000 números de tarjetas de crédito).</li>
+                <li><strong>Condiciones Previas:</strong> Mala gestión de parches, poca preparación para notificar el incumplimiento y políticas de seguridad de la información débiles.</li>
+            </ul>
+        </div>
+
+        <!-- TARJETA 3: ANÁLISIS TÉCNICO, IMPACTO CIA Y COSTOS -->
+        <div class="cyber-card">
+            <h3>> Análisis Técnico, Impacto CIA y Costos Estimados</h3>
+            <p>A continuación se sintetizan los detalles técnicos de la intrusión (atribuida a miembros del Ejército Popular de Liberación de China), el impacto bajo el modelo CIA y la estimación económica del incidente:</p>
+            <ul>
+                <li>
+                    <strong>Etapas del Ataque (MITRE ATT&amp;CK) y Sistemas Comprometidos:</strong>
+                    <pre><code>1. Intrusión inicial mediante explotación de Apache Struts 2 (CVE-2017-5638) en ACIS
+2. Ejecución remota de comandos vía servidor web
+3. Exploración interna para ubicar bases de datos y credenciales en texto plano (persistencia)
+4. Movimiento lateral a otros servidores usando credenciales comprometidas
+5. Extracción de datos en ráfagas de consultas (ACIS, 51 bases de datos y Apache Struts 2)</code></pre>
+                </li>
+                <li><strong>Confidencialidad (GAO-18-559):</strong> Exfiltración de información personal sensible (nombres, SSN, fechas de nacimiento, direcciones y licencias de conducir).</li>
+                <li><strong>Integridad (GAO-18-559):</strong> Compromiso y exfiltración en 3 bases de datos vinculadas al servicio ACIS y otras 48 bases de datos sin relación directa.</li>
+                <li><strong>Disponibilidad (GAO-18-559):</strong> Interrupción operativa del servicio Automated Consumer Interview System (ACIS) tras su desconexión para contener la brecha.</li>
+                <li>
+                    <strong>Cálculo del Costo Total Estimado (MXN):</strong>
+                    <pre><code>Pérdidas operativas (portal, parada técnica, salida de CEO/CIO/CSO): 1,504 MDP
+Daños reputacionales (caída a $92.98 USD, -34% de $17,500M USD):    94,000 MDP
+Costos técnicos (Mandiant, asesores, modernización y seguridad TI): 23,500 MDP
+Costos legales / regulatorios (acuerdos de $525M–$700M USD):       13,536 MDP
+Pago de rescate / extorsión (sin rescate reportado; acusación DOJ):  N/A
+TOTAL ESTIMADO:                                                 131 mil millones de pesos</code></pre>
+                </li>
+            </ul>
+        </div>
+
+        <!-- TARJETA 4: LECCIONES APRENDIDAS, CONCLUSIONES Y EQUIPO -->
+        <div class="cyber-card">
+            <h3>> Lecciones Aprendidas, Conclusiones y Equipo</h3>
+            <p>Las principales fallas, medidas de mejora y conclusiones estratégicas documentadas por el Equipo 4 son:</p>
+            <ul>
+                <li><strong>Fallas Críticas:</strong> Software desactualizado por falta de gestión oportuna de parches, falta de comunicación interna para reportes, nulo monitoreo de peticiones de logueo, renovación tardía del certificado del inspector interno, políticas insuficientes y negligencia del personal.</li>
+                <li><strong>Recomendaciones y Contexto LATAM/México:</strong> Priorizar la gestión de parches y vulnerabilidades a nivel estratégico, segmentar bases de datos, eliminar credenciales en texto plano, fortalecer el marco regulatorio de protección de datos y contar con planes de respuesta y comunicación ante crisis.</li>
+                <li><strong>Conclusión:</strong> El caso confirma que ciberataques —incluidos actores estatales— impactan la continuidad y confianza organizacional, exigiendo a la alta dirección invertir en monitoreo proactivo, segmentación de accesos y gobernanza de datos.</li>
+                <li><strong>Integrantes del Equipo 4:</strong> 181850 Manuel Eduardo Hernández Gaytan, 182455 Fabiola Calvillo Galván, 181629 José Carlos Ojeda Camacho, 184286 Rodríguez Jiménez Quetzal Olin, 181512 Jorge Abraham Castelo Curioca, 181583 Angel Aaron Acuña Quezada y 183511 David Campos Morado.</li>
+            </ul>
+            <p style="margin-top: 1rem;"><strong>Conclusión Ejecutiva:</strong> La ciberseguridad debe tratarse como un eje estratégico respaldado por monitoreo proactivo, segmentación de accesos, gobernanza estricta de datos y comunicación transparente.</p>
+        </div>
+
+        <!-- RECURSOS SOLITOS: PDF -->
+        <div class="pdf-download-box">
+            <span>📄 Descargar Reporte Completo (PDF Equipo 4)</span>
+            <a href="Equipo4-act01.pdf" class="cyber-button" download>Descargar PDF</a>
+        </div>
+
+        <!-- BLOQUE DE METADATA -->
+        <div class="meta-grid-box">
+            <div class="meta-item">
+                <label>Asignatura</label>
+                <span>CNO IV – Seguridad Informática</span>
+            </div>
+            <div class="meta-item">
+                <label>Caso Analizado</label>
+                <span>Hackeo a Equifax (2017)</span>
+            </div>
+            <div class="meta-item">
+                <label>Tecnologías / Vulnerabilidad</label>
+                <span>CVE-2017-5638 · Apache Struts 2 · MITRE ATT&amp;CK</span>
+            </div>
+            <div class="meta-item">
+                <label>Equipo</label>
+                <span>Equipo 4</span>
+            </div>
+            <div class="meta-item">
+                <label>Docente</label>
+                <span>Mtro. Servando López Contreras</span>
+            </div>
+            <div class="meta-item">
+                <label>Estudiante</label>
+                <span>David Campos Morado - 183511</span>
+            </div>
+            <div class="meta-item" style="grid-column: 1 / -1;">
+                <label>Fecha del Informe</label>
+                <span style="color: var(--neon-cyan);">14/08/2026</span>
+            </div>
+        </div>
+
+        <div class="back-nav">
+            <a href="index.html">&larr; Regresar a las actividades del Parcial</a>
+        </div>
+    </main>
+
+    <footer>
+        <p><strong>Sitio web protegido con Certificado de Seguridad (HTTPS)</strong>.</p>
+        <p><strong>&copy; 2026 David Campos Morado. CNO IV - Seguridad Informática</strong></p>
+    </footer>
+
+</body>
+</html>
