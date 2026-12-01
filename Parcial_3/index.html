@@ -1,3 +1,4 @@
+<!-- Parcial_3/index.html -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -40,40 +41,143 @@
             min-height: 100vh;
         }
 
+        /* ================= ENCABEZADO IDÉNTICO A LA MUESTRA ================= */
         header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding: 1.5rem 4%; background: rgba(10, 13, 20, 0.7);
-            backdrop-filter: blur(15px); border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-            position: fixed; width: 100%; top: 0; z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.4rem 4%;
+            background: rgba(10, 13, 20, 0.8);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            gap: 1rem;
         }
-        .logo-area h1 { font-family: var(--font-tech); font-size: 1.1rem; color: var(--text-main); }
+
+        .logo-area h1 {
+            font-family: var(--font-tech);
+            font-size: 1.1rem;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
         .logo-area span { color: var(--neon-cyan); }
-        
-        .nav-container { display: flex; align-items: center; gap: 2rem; }
-        .nav-inicio { color: var(--text-main); text-decoration: none; font-family: var(--font-tech); transition: color 0.3s; position: relative; }
-        .nav-inicio:hover { color: var(--hover-violet); }
-        
-        .dropdown { position: relative; display: inline-block; }
-        .dropbtn { background: transparent; color: var(--text-main); font-family: var(--font-tech); font-size: 1.5rem; border: none; cursor: pointer; padding: 0.5rem; transition: color 0.3s; }
-        .dropbtn:hover { color: var(--hover-violet); }
-        
-        .dropdown-content {
-            display: none; position: absolute; right: 0;
-            background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px);
-            min-width: 200px; box-shadow: 0px 8px 20px 0px rgba(0,0,0,0.6);
-            border: 1px solid rgba(255,255,255,0.05); border-radius: 8px; z-index: 1; padding: 0.5rem 0;
+
+        .nav-fame {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--neon-gold);
+            font-family: var(--font-tech);
+            font-size: 1.15rem;
+            font-weight: 600;
+            text-decoration: none;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+            white-space: nowrap;
         }
-        .dropdown-content a { color: var(--text-muted); padding: 12px 20px; text-decoration: none; display: block; font-family: var(--font-tech); transition: color 0.3s, background 0.3s; position: relative; }
+        .nav-fame:hover {
+            color: #ffffff;
+            text-shadow: 0 0 15px var(--neon-gold), 0 0 30px #ffffff, 0 0 40px var(--neon-gold);
+            transform: translateX(-50%) scale(1.05);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            gap: 1.6rem;
+        }
+
+        .nav-inicio {
+            color: var(--text-main);
+            text-decoration: none;
+            font-family: var(--font-tech);
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            white-space: nowrap;
+        }
+        .nav-inicio:hover { color: var(--hover-violet); }
+
+        .nav-indice {
+            color: var(--neon-cyan);
+            text-decoration: none;
+            font-family: var(--font-tech);
+            font-size: 0.92rem;
+            font-weight: 600;
+            padding: 0.4rem 0.85rem;
+            border: 1px solid rgba(0, 240, 255, 0.45);
+            border-radius: 5px;
+            background: rgba(0, 240, 255, 0.08);
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.15);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+        .nav-indice:hover {
+            background: var(--neon-cyan);
+            color: #050811;
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+        }
+
+        .dropdown { position: relative; display: inline-block; }
+        .dropbtn {
+            background: transparent;
+            color: var(--text-main);
+            font-family: var(--font-tech);
+            font-size: 1.5rem;
+            border: none;
+            cursor: pointer;
+            padding: 0.4rem;
+            transition: color 0.3s;
+        }
+        .dropbtn:hover { color: var(--hover-violet); }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            min-width: 220px;
+            box-shadow: 0px 8px 20px 0px rgba(0, 0, 0, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 8px;
+            z-index: 10;
+            padding: 0.5rem 0;
+        }
+        .dropdown-content a {
+            color: var(--text-muted);
+            padding: 12px 20px;
+            text-decoration: none;
+            display: block;
+            font-family: var(--font-tech);
+            font-size: 0.92rem;
+            transition: color 0.3s, background 0.3s;
+            position: relative;
+        }
         .dropdown:hover .dropdown-content { display: block; }
-        .dropdown-content a:hover { color: var(--hover-violet); background: rgba(216, 180, 254, 0.05); }
+        .dropdown-content a:hover {
+            color: var(--hover-violet);
+            background: rgba(216, 180, 254, 0.08);
+        }
         .dropdown-content a::after {
-            content: ''; position: absolute; width: 0; height: 2px; bottom: 8px; left: 20px;
-            background-color: var(--dark-purple); box-shadow: 0 0 10px var(--dark-purple-glow); transition: width 0.3s ease;
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 8px;
+            left: 20px;
+            background-color: var(--dark-purple);
+            box-shadow: 0 0 10px var(--dark-purple-glow);
+            transition: width 0.3s ease;
         }
         .dropdown-content a:hover::after { width: calc(100% - 40px); }
 
+        /* ================= CONTENIDO PRINCIPAL ================= */
         main {
-            flex: 1; padding: 8rem 2rem 4rem; max-width: 900px;
+            flex: 1; padding: 8.5rem 2rem 4rem; max-width: 900px;
             margin: 0 auto; width: 100%;
         }
 
@@ -142,25 +246,31 @@
         footer p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 0.5rem; font-family: var(--font-body); }
         footer p strong { color: #fff; font-weight: 600; }
 
-        .nav-fame {
-            position: absolute;
-            left: 50%;
-            transform: translateX(-50%);
-            color: var(--neon-gold);
-            font-family: var(--font-tech);
-            font-size: 1.2rem;
-            font-weight: 600;
-            text-decoration: none;
-            letter-spacing: 2px;
-            transition: all 0.4s ease;
-            text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
-            white-space: nowrap;
+        /* ================= RESPONSIVO ================= */
+        @media (max-width: 1120px) {
+            header {
+                flex-wrap: wrap;
+                padding: 1rem 4%;
+            }
+            .nav-fame {
+                position: static;
+                transform: none;
+                order: 3;
+                width: 100%;
+                text-align: center;
+                font-size: 1rem;
+                padding-top: 0.3rem;
+            }
+            .nav-fame:hover {
+                transform: scale(1.03);
+            }
+            main {
+                padding-top: 10.5rem;
+            }
         }
 
-        .nav-fame:hover {
-            color: #ffffff;
-            text-shadow: 0 0 15px var(--neon-gold), 0 0 30px #ffffff, 0 0 40px var(--neon-gold);
-            transform: translateX(-50%) scale(1.05); 
+        @media (max-width: 640px) {
+            .nav-container { gap: 0.8rem; }
         }
     </style>
 </head>
@@ -171,17 +281,17 @@
         <h1>UPSLP <span>|</span> CNO IV - Programación WAP</h1>
     </div>
     
-    <a href="../road to hall of fame/road_to_hall_of_fame.html" class="nav-fame">ROAD TO HALL OF FAME</a>
+    <a href="../road%20to%20hall%20of%20fame/road_to_hall_of_fame.html" class="nav-fame">ROAD TO HALL OF FAME</a>
     
     <nav class="nav-container">
         <a href="../index.html" class="nav-inicio">Inicio</a>
+        <a href="../Final/index.html" class="nav-indice">Índice-Portafolio</a>
         <div class="dropdown">
-            <button class="dropbtn">&#9776;</button>
+            <button class="dropbtn" aria-label="Menú de parciales">&#9776;</button>
             <div class="dropdown-content">
                 <a href="../Parcial_1/index.html">1er Parcial</a> 
                 <a href="../Parcial_2/index.html">2do Parcial</a>
-                <a href="#">3er Parcial</a>
-                <a href="../Final/index.html">Final</a>
+                <a href="index.html">3er Parcial</a>
             </div>
         </div>
     </nav>
